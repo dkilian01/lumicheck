@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>LumiCheck – pobierz aplikację</title>
+<style>
+  :root {
+    --tlo: #F6F1EA;
+    --karta: #FFFFFF;
+    --tekst: #26302F;
+    --tekst-pomocniczy: #5F6A68;
+    --akcja: #2F6F6A;
+    --akcja-tlo: #DCEBE6;
+    --slonce: #FBE7A1;
+    --brzoskwinia: #F4C7A1;
+    --linia: #E7E0D6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--tlo);
+    color: var(--tekst);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .ozdoba { position: absolute; top: 0; right: 0; width: 220px; height: 220px; overflow: hidden; pointer-events: none; }
+  .ozdoba .slonce { position: absolute; top: -70px; right: -70px; width: 210px; height: 210px; border-radius: 50%; background: var(--slonce); }
+  .ozdoba .kolo { position: absolute; top: 92px; right: 104px; width: 48px; height: 48px; border-radius: 50%; background: var(--brzoskwinia); }
+  main { position: relative; max-width: 560px; margin: 0 auto; padding: 40px 24px 48px; }
+  .znak { width: 76px; height: 76px; border-radius: 50%; background: var(--slonce); display: block; margin-bottom: 16px; }
+  h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+  h2 { font-size: 21px; line-height: 1.3; margin: 0 0 12px; }
+  p { margin: 0 0 12px; }
+  .wstep { color: var(--tekst-pomocniczy); margin-bottom: 24px; }
+  .przycisk {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: var(--akcja);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 19px;
+    padding: 16px 20px;
+    border-radius: 30px;
+  }
+  .przycisk:focus-visible { outline: 3px solid var(--tekst); outline-offset: 3px; }
+  .pod-przyciskiem { text-align: center; color: var(--tekst-pomocniczy); font-size: 15px; margin: 10px 0 0; }
+  .karta { background: var(--karta); border-radius: 24px; padding: 24px; margin-top: 24px; box-shadow: 0 6px 20px rgba(60, 50, 40, 0.08); }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 10px; }
+  li:last-child { margin-bottom: 0; }
+  a { color: var(--akcja); }
+  .qr { display: flex; gap: 20px; align-items: center; }
+  .qr svg { width: 148px; height: 148px; flex: none; background: #FFFFFF; }
+  .qr p { margin: 0; color: var(--tekst-pomocniczy); }
+  .uwaga { background: var(--slonce); border-radius: 16px; padding: 12px 16px; margin-top: 24px; font-size: 15px; }
+  .stopka { color: var(--tekst-pomocniczy); font-size: 15px; margin-top: 24px; text-align: center; }
+  [hidden] { display: none !important; }
+  @media (max-width: 420px) {
+    .qr { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="ozdoba" aria-hidden="true"><div class="slonce"></div><div class="kolo"></div></div>
+<main>
+  <svg class="znak" viewBox="0 0 76 76" aria-hidden="true">
+    <rect x="37" y="0" width="2" height="24" fill="#26302F"/>
+    <path d="M19 43a19 19 0 0 1 38 0z" fill="#26302F"/>
+    <path d="M32 43h12a6 6 0 0 1-12 0z" fill="#FFFFFF"/>
+  </svg>
+  <h1>LumiCheck</h1>
+  <p class="wstep">Aplikacja do badania, jak oceniamy oświetlenie wnętrz. Badanie jest częścią pracy magisterskiej
+    na Politechnice Warszawskiej.</p>
+
+  <a class="przycisk" id="pobierz" href="#">Pobierz aplikację na Androida</a>
+  <p class="pod-przyciskiem">plik LumiCheck.apk, około 80 MB</p>
+  <noscript><p class="uwaga">Przycisk pobierania wymaga włączonej obsługi JavaScript w przeglądarce.</p></noscript>
+  <p class="uwaga" id="podglad" hidden>Podgląd poza GitHub Pages: przycisk i kod QR pokazują adres przykładowy.
+    Po opublikowaniu strony użyją jej prawdziwego adresu.</p>
+
+  <section class="karta">
+    <h2>Jak zainstalować</h2>
+    <ol>
+      <li>Dotknij przycisku „Pobierz aplikację na Androida”. Jeśli przeglądarka ostrzeże, że pliki tego rodzaju
+        mogą być szkodliwe, potwierdź pobieranie.</li>
+      <li>Otwórz pobrany plik <strong>LumiCheck.apk</strong> – z powiadomienia o pobraniu albo z folderu
+        „Pobrane”.</li>
+      <li>Telefon może zapytać o zgodę na instalowanie aplikacji z tego źródła. Przejdź wtedy do ustawień,
+        które wskaże, włącz zgodę (na przykład „Zezwalaj z tego źródła”) i wróć.</li>
+      <li>Dotknij „Zainstaluj”, a potem „Otwórz”.</li>
+      <li>W aplikacji załóż konto – adresem e-mail albo kodem zaproszenia – i wykonaj testy.</li>
+    </ol>
+  </section>
+
+  <section class="karta">
+    <h2>Co warto wiedzieć</h2>
+    <ul>
+      <li>Potrzebny jest telefon z Androidem 7.0 albo nowszym. Aplikacja nie działa na iPhone’ach.</li>
+      <li>Aplikacji nie ma w sklepie Google Play, bo służy tylko do tego badania – dlatego telefon pyta
+        o dodatkową zgodę przy instalacji.</li>
+      <li>Do logowania i wysłania odpowiedzi potrzebny jest internet. Aplikacja sama pobiera poprawki przy
+        uruchomieniu.</li>
+      <li>Badanie zajmuje około 30 minut i można je podzielić na krótsze sesje.</li>
+      <li>Udział jest dobrowolny i przeznaczony dla osób pełnoletnich. Informację o przetwarzaniu danych
+        zobaczysz w aplikacji przed założeniem konta, a konto możesz w każdej chwili usunąć.</li>
+      <li>Po badaniu aplikację można odinstalować tak jak każdą inną.</li>
+    </ul>
+  </section>
+
+  <section class="karta" id="sekcja-qr" hidden>
+    <h2>Otwierasz tę stronę na komputerze?</h2>
+    <div class="qr">
+      <svg id="qr" role="img" aria-label="Kod QR z adresem tej strony"></svg>
+      <p>Zeskanuj kod aparatem telefonu, żeby otworzyć tę stronę na telefonie, i pobierz aplikację stamtąd.</p>
+    </div>
+  </section>
+
+  <p class="stopka">Pytania o badanie: <a href="mailto:LumiCheck@wp.pl">LumiCheck@wp.pl</a></p>
+</main>
+
+<script>
+/*QR-START*/
+// Kod QR (model 2): tryb bajtowy, poziom korekcji M, wersje 1–6 (do 106 bajtów). Zwraca kwadratową tablicę
+// modułów (1 – ciemny) albo null, gdy tekst jest za długi. Maskę wybiera według kar z normy, chyba że podano ją
+// w drugim argumencie (do testów).
+function qrMatrix(text, forcedMask) {
+  var i, j;
+  var data = unescape(encodeURIComponent(text)).split('').map(function (ch) { return ch.charCodeAt(0); });
+  // Wersja: [liczba słów danych, liczba słów korekcyjnych w bloku, liczba bloków] dla poziomu M.
+  var VERSIONS = [null, [16, 10, 1], [28, 16, 1], [44, 26, 1], [64, 18, 2], [86, 24, 2], [108, 16, 4]];
+  var version = 0;
+  for (i = 1; i <= 6; i++) {
+    if (data.length <= VERSIONS[i][0] - 2) { version = i; break; }
+  }
+  if (!version) return null;
+  var dataWords = VERSIONS[version][0], eccWords = VERSIONS[version][1], blockCount = VERSIONS[version][2];
+
+  // Strumień bitów: tryb, długość, dane, zakończenie, dopełnienie.
+  var bits = [];
+  function put(value, length) { for (var k = length - 1; k >= 0; k--) bits.push((value >> k) & 1); }
+  put(4, 4);
+  put(data.length, 8);
+  data.forEach(function (byte) { put(byte, 8); });
+  for (i = 0; i < 4 && bits.length < dataWords * 8; i++) bits.push(0);
+  while (bits.length % 8) bits.push(0);
+  for (i = 0; bits.length < dataWords * 8; i++) put(i % 2 ? 0x11 : 0xEC, 8);
+  var words = [];
+  for (i = 0; i < bits.length; i += 8) {
+    var word = 0;
+    for (j = 0; j < 8; j++) word = (word << 1) | bits[i + j];
+    words.push(word);
+  }
+
+  // Korekcja Reeda–Solomona w ciele GF(256) z wielomianem x^8 + x^4 + x^3 + x^2 + 1.
+  var EXP = [], LOG = [], x = 1;
+  for (i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; }
+  function mul(a, b) { return a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0; }
+  var generator = [1];
+  for (i = 0; i < eccWords; i++) {
+    var next = [];
+    for (j = 0; j <= generator.length; j++) {
+      next[j] = (j < generator.length ? generator[j] : 0) ^ (j > 0 ? mul(generator[j - 1], EXP[i]) : 0);
+    }
+    generator = next;
+  }
+  function correction(block) {
+    var rest = block.slice();
+    for (var k = 0; k < eccWords; k++) rest.push(0);
+    for (var a = 0; a < block.length; a++) {
+      var factor = rest[a];
+      if (factor) for (var b = 0; b < generator.length; b++) rest[a + b] ^= mul(generator[b], factor);
+    }
+    return rest.slice(block.length);
+  }
+  var blockLength = dataWords / blockCount, dataBlocks = [], eccBlocks = [];
+  for (i = 0; i < blockCount; i++) {
+    var block = words.slice(i * blockLength, (i + 1) * blockLength);
+    dataBlocks.push(block);
+    eccBlocks.push(correction(block));
+  }
+  var stream = [];
+  for (i = 0; i < blockLength; i++) for (j = 0; j < blockCount; j++) stream.push(dataBlocks[j][i]);
+  for (i = 0; i < eccWords; i++) for (j = 0; j < blockCount; j++) stream.push(eccBlocks[j][i]);
+  var streamBits = [];
+  stream.forEach(function (byte) { for (var k = 7; k >= 0; k--) streamBits.push((byte >> k) & 1); });
+
+  // Wzory stałe: znaczniki położenia z odstępem, linie synchronizacji, znacznik wyrównania, ciemny moduł,
+  // miejsce na informację o formacie.
+  var size = 17 + 4 * version, modules = [], fixed = [];
+  for (i = 0; i < size; i++) {
+    modules.push([]); fixed.push([]);
+    for (j = 0; j < size; j++) { modules[i].push(0); fixed[i].push(false); }
+  }
+  function set(row, col, dark) { modules[row][col] = dark ? 1 : 0; fixed[row][col] = true; }
+  function finder(top, left) {
+    for (var r = -1; r <= 7; r++) {
+      for (var c = -1; c <= 7; c++) {
+        var row = top + r, col = left + c;
+        if (row < 0 || row >= size || col < 0 || col >= size) continue;
+        var ring = r >= 0 && r <= 6 && c >= 0 && c <= 6 && (r === 0 || r === 6 || c === 0 || c === 6);
+        var core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+        set(row, col, ring || core);
+      }
+    }
+  }
+  finder(0, 0); finder(0, size - 7); finder(size - 7, 0);
+  for (i = 8; i < size - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  if (version >= 2) {
+    var center = size - 7;
+    for (i = -2; i <= 2; i++) for (j = -2; j <= 2; j++) set(center + i, center + j, Math.max(Math.abs(i), Math.abs(j)) !== 1);
+  }
+  set(size - 8, 8, true);
+  for (i = 0; i < 9; i++) {
+    if (!fixed[8][i]) set(8, i, false);
+    if (!fixed[i][8]) set(i, 8, false);
+  }
+  for (i = 0; i < 8; i++) {
+    if (!fixed[8][size - 1 - i]) set(8, size - 1 - i, false);
+    if (!fixed[size - 1 - i][8]) set(size - 1 - i, 8, false);
+  }
+
+  // Dane: pary kolumn od prawej, na przemian w górę i w dół, z pominięciem kolumny synchronizacji.
+  var index = 0, upward = true;
+  for (var right = size - 1; right > 0; right -= 2) {
+    if (right === 6) right = 5;
+    for (i = 0; i < size; i++) {
+      var row = upward ? size - 1 - i : i;
+      for (j = 0; j < 2; j++) {
+        var col = right - j;
+        if (!fixed[row][col]) {
+          modules[row][col] = index < streamBits.length ? streamBits[index] : 0;
+          index++;
+        }
+      }
+    }
+    upward = !upward;
+  }
+
+  var MASKS = [
+    function (r, c) { return (r + c) % 2 === 0; },
+    function (r) { return r % 2 === 0; },
+    function (r, c) { return c % 3 === 0; },
+    function (r, c) { return (r + c) % 3 === 0; },
+    function (r, c) { return (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0; },
+    function (r, c) { return (r * c) % 2 + (r * c) % 3 === 0; },
+    function (r, c) { return ((r * c) % 2 + (r * c) % 3) % 2 === 0; },
+    function (r, c) { return ((r + c) % 2 + (r * c) % 3) % 2 === 0; }
+  ];
+  function masked(mask) {
+    var result = modules.map(function (line) { return line.slice(); });
+    for (var r = 0; r < size; r++) {
+      for (var c = 0; c < size; c++) if (!fixed[r][c] && MASKS[mask](r, c)) result[r][c] ^= 1;
+    }
+    // Informacja o formacie: poziom M (00) i numer maski, kod BCH(15,5), maska 101010000010010.
+    var format = mask << 10;
+    for (var k = 14; k >= 10; k--) if ((format >> k) & 1) format ^= 0x537 << (k - 10);
+    format = ((mask << 10) | format) ^ 0x5412;
+    function bit(n) { return (format >> n) & 1; }
+    for (k = 0; k <= 5; k++) result[k][8] = bit(k);
+    result[7][8] = bit(6); result[8][8] = bit(7); result[8][7] = bit(8);
+    for (k = 9; k < 15; k++) result[8][14 - k] = bit(k);
+    for (k = 0; k < 8; k++) result[8][size - 1 - k] = bit(k);
+    for (k = 8; k < 15; k++) result[size - 15 + k][8] = bit(k);
+    return result;
+  }
+  function penalty(grid) {
+    var score = 0, r, c, k, dark = 0;
+    for (var pass = 0; pass < 2; pass++) {
+      for (r = 0; r < size; r++) {
+        var run = 1, line = [];
+        for (c = 0; c < size; c++) line.push(pass ? grid[c][r] : grid[r][c]);
+        for (c = 1; c <= size; c++) {
+          if (c < size && line[c] === line[c - 1]) run++;
+          else { if (run >= 5) score += run - 2; run = 1; }
+        }
+        var joined = line.join('');
+        for (k = joined.indexOf('10111010000'); k >= 0; k = joined.indexOf('10111010000', k + 1)) score += 40;
+        for (k = joined.indexOf('00001011101'); k >= 0; k = joined.indexOf('00001011101', k + 1)) score += 40;
+      }
+    }
+    for (r = 0; r < size; r++) {
+      for (c = 0; c < size; c++) {
+        dark += grid[r][c];
+        if (r + 1 < size && c + 1 < size && grid[r][c] === grid[r + 1][c] && grid[r][c] === grid[r][c + 1] &&
+            grid[r][c] === grid[r + 1][c + 1]) score += 3;
+      }
+    }
+    return score + Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+  }
+  if (forcedMask !== undefined) return masked(forcedMask);
+  var best = null, bestScore = Infinity;
+  for (i = 0; i < 8; i++) {
+    var candidate = masked(i), score = penalty(candidate);
+    if (score < bestScore) { best = candidate; bestScore = score; }
+  }
+  return best;
+}
+/*QR-END*/
+
+/*ADRES-START*/
+// Adresy wynikają z adresu strony w GitHub Pages: https://<login>.github.io/<repozytorium>/ – plik aplikacji jest
+// plikiem najnowszego wydania tego repozytorium. Poza GitHub Pages zwraca null.
+function siteAddresses(hostname, pathname) {
+  var owner = /^([a-z0-9-]+)\.github\.io$/i.exec(hostname);
+  var repository = pathname.split('/').filter(Boolean)[0];
+  if (!owner || !repository) return null;
+  return {
+    page: 'https://' + hostname.toLowerCase() + '/' + repository + '/',
+    file: 'https://github.com/' + owner[1] + '/' + repository + '/releases/latest/download/LumiCheck.apk'
+  };
+}
+/*ADRES-END*/
+
+(function () {
+  var addresses = siteAddresses(location.hostname, location.pathname);
+  if (!addresses) {
+    addresses = siteAddresses('przyklad.github.io', '/lumicheck/');
+    document.getElementById('podglad').hidden = false;
+  }
+  document.getElementById('pobierz').href = addresses.file;
+
+  var grid = qrMatrix(addresses.page);
+  if (!grid) return;
+  var margin = 4, size = grid.length + 2 * margin, path = '';
+  grid.forEach(function (line, row) {
+    line.forEach(function (dark, col) {
+      if (dark) path += 'M' + (col + margin) + ' ' + (row + margin) + 'h1v1h-1z';
+    });
+  });
+  var svg = document.getElementById('qr');
+  svg.setAttribute('viewBox', '0 0 ' + size + ' ' + size);
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  svg.innerHTML = '<rect width="' + size + '" height="' + size + '" fill="#FFFFFF"/><path d="' + path + '" fill="#000000"/>';
+  document.getElementById('sekcja-qr').hidden = false;
+})();
+</script>
+</body>
+</html>
